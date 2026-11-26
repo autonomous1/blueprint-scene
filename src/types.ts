@@ -95,6 +95,12 @@ export type SceneSpawn = {
   id: string;
   position: Vec3;
   yaw: Yaw;
+  /**
+   * A player pad's faction, from the `team` attribute.
+   * @why Player pads only: the `spawn-points` parser ignores the attribute, so
+   * an NPC mark never carries a team. Unteamed maps omit it.
+   */
+  team?: string;
 };
 
 export type DoorHinge = "left" | "right";
@@ -181,6 +187,11 @@ export type SpawnPoint = {
   y: number;
   z: number;
   yaw: Yaw;
+  /**
+   * Player pads only.
+   * @why Absent on an unteamed map, so the baked file stays byte-identical.
+   */
+  team?: string;
 };
 
 export type PlacementsFile = {

@@ -808,6 +808,18 @@ export function optionalPositive(raw: string | undefined, what: string): number 
   return value;
 }
 
+/**
+ * A player pad's faction, from the `team` attribute.
+ * @post Absent for an unteamed pad; an empty or whitespace-only team fails the bake.
+ */
+function playerTeam(el: XmlNode, id: string): string | undefined {
+  const raw = attr(el, "team");
+  if (raw === undefined) return undefined;
+  const team = raw.trim();
+  if (!team) throw new PlanError(`player spawn "${id}" has an empty team`);
+  return team;
+}
+
 function takeSpawn(el: XmlNode, matrix: Mat, collect: Collect, player: boolean): void {
   const kind = player ? "player spawn" : "spawn";
   const id = requireId(el, kind);
@@ -815,10 +827,12 @@ function takeSpawn(el: XmlNode, matrix: Mat, collect: Collect, player: boolean):
   if (ids.has(id)) throw new PlanError(`duplicate ${kind} id "${id}"`);
   const [sx, sy] = spawnPoint(el, matrix, collect, id);
   ids.add(id);
+  const team = player ? playerTeam(el, id) : undefined;
   const mark: SceneSpawn = {
     id,
     position: svgPointToWorld(sx, sy, 0, collect.frame),
     yaw: yawOf(el, matrix, id),
+    ...(team === undefined ? {} : { team }),
   };
   if (player) collect.playerSpawns.push(mark);
   else collect.spawns.push(mark);

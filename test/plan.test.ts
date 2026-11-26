@@ -236,6 +236,24 @@ test("a path cross, a text mark, and a small rectangle are spawns", () => {
   assert.deepEqual(pad.position, [5, 0, 17]);
 });
 
+test("a player pad keeps its team, and an empty team fails", () => {
+  const page = (attrs: string) => `<?xml version="1.0"?><svg ${NS} width="48mm" height="48mm" viewBox="0 0 48 48">
+    <g inkscape:groupmode="layer" inkscape:label="buildings">
+      <rect id="b" data-model="m" x="0" y="0" width="1" height="1"/>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="spawn-points">
+      <text id="npc" x="4" y="44">x</text>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="player-spawns">
+      <text id="human" x="8" y="44"${attrs}>x</text>
+    </g>
+  </svg>`;
+  const scene = readScene(page(` team="a"`));
+  assert.deepEqual(scene.playerSpawns, [{ id: "human", position: [8, 0, 4], yaw: 0, team: "a" }]);
+  assert.deepEqual(scene.spawns, [{ id: "npc", position: [4, 0, 4], yaw: 0 }]);
+  assert.throws(() => readScene(page(` team=" "`)), /player spawn "human" has an empty team/);
+});
+
 test("a spawn outside the bounds rectangle fails", () => {
   assert.throws(
     () => readScene(`<?xml version="1.0"?><svg ${NS} width="48mm" height="48mm" viewBox="0 0 48 48">

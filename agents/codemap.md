@@ -8,11 +8,11 @@ Per file: `imports` = local modules it imports, `pkgs` = packages, `used by` = l
 ## Files
 
 ```text
-src/ (30 files, 15017 lines)
+src/ (30 files, 15050 lines)
   asset-type.ts 103L 3x
-  bake.ts 1358L 3x
+  bake.ts 1364L 3x
   building-mesh-cut.ts 646L 10x
-  cli.ts 409L 1x
+  cli.ts 411L 1x
   crate.ts 325L 4x
   doors.ts 467L 13x
   errors.ts 6L 1x
@@ -23,7 +23,7 @@ src/ (30 files, 15017 lines)
   hall-floor.ts 295L 11x
   measure.ts 150L 5x
   places.ts 862L 1x
-  plan.ts 1175L 33x
+  plan.ts 1189L 33x
   prop.ts 335L 4x
   regions.ts 624L 15x — Walkable region adjacency for one flat floor.
   room-cut.ts 195L 6x
@@ -35,7 +35,7 @@ src/ (30 files, 15017 lines)
   spatial-dag.ts 121L 1x — Static spatial DAG output: merged obstacle chunks plus a place hierarchy.
   stairs-mesh.ts 75L 4x
   stencil.ts 101L 4x
-  types.ts 274L 25x
+  types.ts 285L 25x
   union.ts 240L 5x
   xml.ts 150L 4x
   yaw.ts 57L 3x
@@ -58,7 +58,7 @@ used by: src/bake.ts, src/rooms-bake.ts
   `@post` No asset type leaves the field off.
   `@why` A leftover `kind` is not written.
 
-### src/bake.ts (1358)
+### src/bake.ts (1364)
 imports: src/asset-type.ts, src/building-mesh-cut.ts, src/doors.ts, src/errors.ts, src/floors-svg.ts, src/footprint.ts, src/glb.ts, src/places.ts, src/plan.ts, src/room-file.ts, src/rooms-bake.ts, src/scene-graph.ts, src/stencil.ts, src/types.ts, src/yaw.ts
 pkgs: node:fs, node:path
 used by: src/cli.ts
@@ -94,40 +94,41 @@ used by: src/cli.ts
 - `openingSignature` fn (local) :876 `(openings: readonly LocalBox[]): string`
 - `writeBuildingCut` fn (local) :885 `(modelsDir: string, model: string, openings: readonly CutOpening[], lines: string[]): string` — `<model>.cut.glb` beside the source.
 - `roundDoor` fn (local) :905 `(door: DoorPlacement): DoorPlacement`
-- `spawnFile` fn (local) :913 `(marks: readonly { id: string; position: Vec3; yaw: Yaw }[]): SpawnPoint[]`
-- `layerPaths` fn (local) :923 `(outPath: string): { buildings: string; bounds: string; props: string; spawns: string; players: string; doors: string; rooms: string; lights: string; sceneGrap…`
-- `propObstacle` fn (local) :961 `(prop: SceneProp, modelBox: LocalBox | undefined): PlacementsFile["obstacles"][number]` — One world AABB for a prop.
-- `loadPropBox` fn (local) :973 `(options: BakeOptions, modelsDir: string, model: string): LocalBox | undefined` — GLB bounds for a prop.
-- `PANEL_NAME_RE` const (local) :984 `= /door|panel|leaf/i` — A mesh that may be the swinging panel when no mesh is named exactly `door`.
-- `FRAME_NAME_RE` const (local) :985 `= /frame|jamb|stile|rail|lintel|sill/i`
-- `loadDoorPanelWidth` fn (local) :999 `(modelsDir: string, model: string, assetFiles: ReadonlyMap<string, string>, lines: string[]): number | undefined` — Panel width of a door model, from its GLB in `modelsDir`.
-- `readGlbBytes` fn (local) :1043 `(model: string, glbPath: string): Buffer`
-- `panelTriangles` fn (local) :1051 `(model: string, bytes: Buffer, meshFilter: (nodeName: string | undefined, meshName: string | undefined) => boolean): GlbLoad`
-- `boundsBox` fn (local) :1064 `(model: string, triangles: Triangle[]): LocalBox`
-- `scaleBox` fn (local) :1078 `(box: LocalBox, scale: number): LocalBox` — Scale about the model origin, the same scalar the mesh uses.
-- `rectangleBox` fn (local) :1090 `(prop: SceneProp): LocalBox` — Drawn rectangle when the model file is absent.
-- `boundsFile` fn (local) :1104 `(box: XzBounds): BoundsFile`
-- `geometryFor` fn (local) :1118 `(options: BakeOptions, modelsDir: string, model: string): GlbLoad & { fromGlb: boolean }`
-- `poseForPlacement` fn (local) :1146 `(placement: PlanPlacement, model: ModelBake, warnings: string[]): { position: Vec3; scale: number }` — Where the GLB origin goes and its uniform scale.
-- `scaleForPlacement` fn (local) :1169 `(placement: PlanPlacement, width: number, depth: number, warnings: string[]): number` — Drawn metres over the model extent.
-- `noteAxisFit` fn (local) :1183 `(placement: PlanPlacement, width: number, depth: number, used: number, warnings: string[], group: boolean): void` — Per-axis drawn/vertex fits.
-- `axisFit` fn (local) :1198 `(placement: PlanPlacement, width: number, depth: number): { sx: number; sz: number }`
-- `axisWarning` fn (local) :1208 `(placement: PlanPlacement, width: number, depth: number, sx: number, sz: number, via: string): string`
-- `stencilCenter` fn (local) :1222 `(boxes: readonly LocalBox[]): { x: number; z: number }`
-- `trimNum` fn (local) :1231 `(n: number): string`
-- `scaleTriangles` fn (local) :1236 `(triangles: Triangle[], scale: number): Triangle[]` — Uniform scale about the model origin.
-- `meshNames` fn (local) :1245 `(names: string[]): string`
-- `meshLine` fn (local) :1249 `(model: string, baked: ModelBake): string`
-- `instanceLine` fn (local) :1253 `(id: string, names: string[], scale: number, cellSize: number, count: number, facetsDropped: number): string`
-- `loadGlb` fn (local) :1257 `(modelsDir: string, model: string, meshPrefix: string | undefined): GlbLoad`
-- `readText` fn (local) :1277 `(filePath: string): string`
-- `writeJson` fn (local) :1285 `(filePath: string, value: unknown): void`
-- `measureBounds` fn (local) :1289 `(triangles: Triangle[]): Pick<ModelBake, "measureMinX" | "measureMaxX" | "measureMinZ" | "measureMaxZ" | "measureWidth" | "measureDepth">`
-- `fillModelInterior` fn (local) :1319 `(floorsDir: string | undefined, model: string): boolean` — A floors file is the building's interior, so the mesh footprint stays a shell.
-- `floorsScaleByModel` fn (local) :1324 `(floorsDir: string | undefined, models: Iterable<string>): Map<string, number>`
-- `scaleReport` fn (local) :1336 `(placement: PlanPlacement, model: ModelBake, scale: number, floorsScale: number | undefined): string` — One line: measured GLB bounds, stencil size, drawn size, scale, floors scale.
-- `roundM` fn (local) :1352 `(n: number): number`
-- `roundVec` fn (local) :1356 `(v: Vec3): Vec3`
+- `spawnFile` fn (local) :918 `(marks: readonly SceneSpawn[]): SpawnPoint[]` — The two spawn files share this writer.
+  `@why` A pad's `team` is spread only when present, so an unteamed map keeps the old JSON byte-for-byte (the bake must stay byte-stable).
+- `layerPaths` fn (local) :929 `(outPath: string): { buildings: string; bounds: string; props: string; spawns: string; players: string; doors: string; rooms: string; lights: string; sceneGrap…`
+- `propObstacle` fn (local) :967 `(prop: SceneProp, modelBox: LocalBox | undefined): PlacementsFile["obstacles"][number]` — One world AABB for a prop.
+- `loadPropBox` fn (local) :979 `(options: BakeOptions, modelsDir: string, model: string): LocalBox | undefined` — GLB bounds for a prop.
+- `PANEL_NAME_RE` const (local) :990 `= /door|panel|leaf/i` — A mesh that may be the swinging panel when no mesh is named exactly `door`.
+- `FRAME_NAME_RE` const (local) :991 `= /frame|jamb|stile|rail|lintel|sill/i`
+- `loadDoorPanelWidth` fn (local) :1005 `(modelsDir: string, model: string, assetFiles: ReadonlyMap<string, string>, lines: string[]): number | undefined` — Panel width of a door model, from its GLB in `modelsDir`.
+- `readGlbBytes` fn (local) :1049 `(model: string, glbPath: string): Buffer`
+- `panelTriangles` fn (local) :1057 `(model: string, bytes: Buffer, meshFilter: (nodeName: string | undefined, meshName: string | undefined) => boolean): GlbLoad`
+- `boundsBox` fn (local) :1070 `(model: string, triangles: Triangle[]): LocalBox`
+- `scaleBox` fn (local) :1084 `(box: LocalBox, scale: number): LocalBox` — Scale about the model origin, the same scalar the mesh uses.
+- `rectangleBox` fn (local) :1096 `(prop: SceneProp): LocalBox` — Drawn rectangle when the model file is absent.
+- `boundsFile` fn (local) :1110 `(box: XzBounds): BoundsFile`
+- `geometryFor` fn (local) :1124 `(options: BakeOptions, modelsDir: string, model: string): GlbLoad & { fromGlb: boolean }`
+- `poseForPlacement` fn (local) :1152 `(placement: PlanPlacement, model: ModelBake, warnings: string[]): { position: Vec3; scale: number }` — Where the GLB origin goes and its uniform scale.
+- `scaleForPlacement` fn (local) :1175 `(placement: PlanPlacement, width: number, depth: number, warnings: string[]): number` — Drawn metres over the model extent.
+- `noteAxisFit` fn (local) :1189 `(placement: PlanPlacement, width: number, depth: number, used: number, warnings: string[], group: boolean): void` — Per-axis drawn/vertex fits.
+- `axisFit` fn (local) :1204 `(placement: PlanPlacement, width: number, depth: number): { sx: number; sz: number }`
+- `axisWarning` fn (local) :1214 `(placement: PlanPlacement, width: number, depth: number, sx: number, sz: number, via: string): string`
+- `stencilCenter` fn (local) :1228 `(boxes: readonly LocalBox[]): { x: number; z: number }`
+- `trimNum` fn (local) :1237 `(n: number): string`
+- `scaleTriangles` fn (local) :1242 `(triangles: Triangle[], scale: number): Triangle[]` — Uniform scale about the model origin.
+- `meshNames` fn (local) :1251 `(names: string[]): string`
+- `meshLine` fn (local) :1255 `(model: string, baked: ModelBake): string`
+- `instanceLine` fn (local) :1259 `(id: string, names: string[], scale: number, cellSize: number, count: number, facetsDropped: number): string`
+- `loadGlb` fn (local) :1263 `(modelsDir: string, model: string, meshPrefix: string | undefined): GlbLoad`
+- `readText` fn (local) :1283 `(filePath: string): string`
+- `writeJson` fn (local) :1291 `(filePath: string, value: unknown): void`
+- `measureBounds` fn (local) :1295 `(triangles: Triangle[]): Pick<ModelBake, "measureMinX" | "measureMaxX" | "measureMinZ" | "measureMaxZ" | "measureWidth" | "measureDepth">`
+- `fillModelInterior` fn (local) :1325 `(floorsDir: string | undefined, model: string): boolean` — A floors file is the building's interior, so the mesh footprint stays a shell.
+- `floorsScaleByModel` fn (local) :1330 `(floorsDir: string | undefined, models: Iterable<string>): Map<string, number>`
+- `scaleReport` fn (local) :1342 `(placement: PlanPlacement, model: ModelBake, scale: number, floorsScale: number | undefined): string` — One line: measured GLB bounds, stencil size, drawn size, scale, floors scale.
+- `roundM` fn (local) :1358 `(n: number): number`
+- `roundVec` fn (local) :1362 `(v: Vec3): Vec3`
 
 ### src/building-mesh-cut.ts (646)
 imports: src/doors.ts, src/errors.ts, src/glb-write.ts, src/glb.ts, src/types.ts, src/yaw.ts
@@ -189,29 +190,29 @@ used by: src/bake.ts
 - `doorToWorld` fn (local) :634 `(placement: DoorPlacement, x: number, y: number, z: number): Vec3`
 - `worldToModel` fn (local) :643 `(world: Vec3, origin: Vec3, yaw: Yaw, scale: number): Vec3`
 
-### src/cli.ts (409)
+### src/cli.ts (411)
 imports: src/bake.ts, src/crate.ts, src/errors.ts, src/floors-svg.ts, src/measure.ts, src/places.ts, src/prop.ts, src/regions.ts, src/room-file.ts, src/room-glb.ts, src/scene-graph.ts, src/spatial-dag.ts, src/types.ts
 pkgs: node:fs, node:path, node:url
 - `USAGE` const (local) :19 `= `blueprint-scene measure --glb model.glb --out buildings/<id>.json --svg buildings/<id>.svg blueprint-scene bake --svg plan.svg --models ./models --out web/g…`
-- `main` fn :133 `(argv: string[]): number`
-- `runMeasure` fn (local) :181 `(argv: string[]): void`
-- `runBake` fn (local) :192 `(argv: string[]): void`
-- `defaultGamePath` fn (local) :210 `(): string | undefined` — Arena checkouts keep the asset catalog here.
-- `runSpatialDag` fn (local) :215 `(argv: string[]): void`
-- `runProp` fn (local) :230 `(argv: string[]): void`
-- `runRoom` fn (local) :249 `(argv: string[]): void`
-- `runSceneGraph` fn (local) :269 `(argv: string[]): void`
-- `readPositive` fn (local) :319 `(value: string | undefined, name: string, fallback: number): number`
-- `readObstacleBoxes` fn (local) :326 `(filePath: string): RegionBox[]`
-- `readPlacements` fn (local) :330 `(filePath: string): Placement[]`
-- `readDoorPlacements` fn (local) :336 `(filePath: string): DoorPlacement[]`
-- `readRoomDoors` fn (local) :343 `(filePath: string): DoorPlacement[]` — Room files mix room meshes and doors.
-- `readBounds` fn (local) :347 `(filePath: string): BoundsFile`
-- `readJson` fn (local) :355 `(filePath: string): unknown`
-- `runFloors` fn (local) :364 `(argv: string[]): void`
-- `formatMetres` fn (local) :375 `(n: number): string`
-- `parseFlags` fn (local) :381 `(argv: string[], known: Set<string>): Record<string, string>`
-- `entry` const (local) :406 `= process.argv[1]`
+- `main` fn :135 `(argv: string[]): number`
+- `runMeasure` fn (local) :183 `(argv: string[]): void`
+- `runBake` fn (local) :194 `(argv: string[]): void`
+- `defaultGamePath` fn (local) :212 `(): string | undefined` — Arena checkouts keep the asset catalog here.
+- `runSpatialDag` fn (local) :217 `(argv: string[]): void`
+- `runProp` fn (local) :232 `(argv: string[]): void`
+- `runRoom` fn (local) :251 `(argv: string[]): void`
+- `runSceneGraph` fn (local) :271 `(argv: string[]): void`
+- `readPositive` fn (local) :321 `(value: string | undefined, name: string, fallback: number): number`
+- `readObstacleBoxes` fn (local) :328 `(filePath: string): RegionBox[]`
+- `readPlacements` fn (local) :332 `(filePath: string): Placement[]`
+- `readDoorPlacements` fn (local) :338 `(filePath: string): DoorPlacement[]`
+- `readRoomDoors` fn (local) :345 `(filePath: string): DoorPlacement[]` — Room files mix room meshes and doors.
+- `readBounds` fn (local) :349 `(filePath: string): BoundsFile`
+- `readJson` fn (local) :357 `(filePath: string): unknown`
+- `runFloors` fn (local) :366 `(argv: string[]): void`
+- `formatMetres` fn (local) :377 `(n: number): string`
+- `parseFlags` fn (local) :383 `(argv: string[], known: Set<string>): Record<string, string>`
+- `entry` const (local) :408 `= process.argv[1]`
 
 ### src/crate.ts (325)
 imports: src/errors.ts, src/glb-write.ts, src/plan.ts, src/types.ts
@@ -687,7 +688,7 @@ used by: src/bake.ts, src/cli.ts
 - `orient` fn (local) :840 `(a: readonly [number, number], b: readonly [number, number], c: readonly [number, number]): number`
 - `distToSeg` fn (local) :850 `(x: number, z: number, a: readonly [number, number], b: readonly [number, number]): number`
 
-### src/plan.ts (1175)
+### src/plan.ts (1189)
 imports: src/errors.ts, src/types.ts, src/xml.ts
 used by: src/bake.ts, src/crate.ts, src/floors-svg.ts, src/prop.ts, src/room-svg.ts, src/rooms-bake.ts
 - `PlanPlacement` type :9 `= { id: string; model: string; position: Vec3; yaw: Yaw; drawnWidth: number; drawnDepth: number; stencil?: { origin: Vec3; scale: number; }; }` — A tagged instance before the model size is known.
@@ -767,31 +768,33 @@ used by: src/bake.ts, src/crate.ts, src/floors-svg.ts, src/prop.ts, src/room-svg
 - `parseLocked` fn (local) :789 `(el: XmlNode, id: string): boolean`
 - `parseKey` fn (local) :797 `(el: XmlNode, id: string): string | undefined` — Pickup placement id.
 - `optionalPositive` fn :804 `(raw: string | undefined, what: string): number | undefined`
-- `takeSpawn` fn (local) :811 `(el: XmlNode, matrix: Mat, collect: Collect, player: boolean): void`
-- `spawnPoint` fn (local) :828 `(el: XmlNode, matrix: Mat, collect: Collect, id: string): [number, number]` — SVG user-space point of a spawn mark, after the element transform.
-- `textAnchor` fn (local) :847 `(el: XmlNode): { x?: string; y?: string }`
-- `requireId` fn :858 `(el: XmlNode, kind: string): string`
-- `firstToken` fn (local) :865 `(raw: string | undefined): string | undefined`
-- `worldAabb` fn (local) :870 `(box: Bounds2, matrix: Mat, frame: PageFrame): XzBounds`
-- `optionalNumber` fn :882 `(raw: string | undefined, what: string): number | undefined`
-- `insideBounds` fn (local) :890 `(box: XzBounds, x: number, z: number): boolean` — Inclusive.
-- `PATH_TOKEN` const (local) :895 `= /[MmLlHhVvCcSsQqTtAaZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g`
-- `pathPoints` fn :901 `(raw: string | undefined, id: string, kind = "spawn"): Array<[number, number]>` — Endpoints and control points of an SVG path.
+- `playerTeam` fn (local) :815 `(el: XmlNode, id: string): string | undefined` — A player pad's faction, from the `team` attribute.
+  `@post` Absent for an unteamed pad; an empty or whitespace-only team fails the bake.
+- `takeSpawn` fn (local) :823 `(el: XmlNode, matrix: Mat, collect: Collect, player: boolean): void`
+- `spawnPoint` fn (local) :842 `(el: XmlNode, matrix: Mat, collect: Collect, id: string): [number, number]` — SVG user-space point of a spawn mark, after the element transform.
+- `textAnchor` fn (local) :861 `(el: XmlNode): { x?: string; y?: string }`
+- `requireId` fn :872 `(el: XmlNode, kind: string): string`
+- `firstToken` fn (local) :879 `(raw: string | undefined): string | undefined`
+- `worldAabb` fn (local) :884 `(box: Bounds2, matrix: Mat, frame: PageFrame): XzBounds`
+- `optionalNumber` fn :896 `(raw: string | undefined, what: string): number | undefined`
+- `insideBounds` fn (local) :904 `(box: XzBounds, x: number, z: number): boolean` — Inclusive.
+- `PATH_TOKEN` const (local) :909 `= /[MmLlHhVvCcSsQqTtAaZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g`
+- `pathPoints` fn :915 `(raw: string | undefined, id: string, kind = "spawn"): Array<[number, number]>` — Endpoints and control points of an SVG path.
   `@post` In the element's local space.
-- `Bounds2` type (local) :993 `= { minX: number; minY: number; maxX: number; maxY: number }`
-- `localBounds` fn (local) :996 `(el: XmlNode, meters: number, units: string | undefined, id: string): Bounds2` — Geometry in the element's local space, before its own transform.
-- `rectBounds` fn :1006 `(el: XmlNode, meters: number, units: string | undefined): Bounds2 | undefined`
-- `groupBounds` fn (local) :1015 `(el: XmlNode, meters: number, units: string | undefined): Bounds2 | undefined`
-- `mappedBounds` fn (local) :1021 `(el: XmlNode, parent: Mat, meters: number, units: string | undefined): Bounds2 | undefined`
-- `transformBounds` fn (local) :1052 `(box: Bounds2, matrix: Mat): Bounds2`
-- `unionBounds` fn (local) :1064 `(a: Bounds2 | undefined, b: Bounds2 | undefined): Bounds2 | undefined`
-- `modelFromLabel` fn (local) :1075 `(label: string | undefined): string | undefined`
-- `yawOf` fn (local) :1086 `(el: XmlNode, matrix: Mat, id: string): Yaw` — Rectangle yaw for a building and for a prop.
-- `parseYawText` fn (local) :1092 `(raw: string, id: string): number`
-- `yawFromSvgMatrix` fn :1098 `(m: Mat, id: string): Yaw`
-- `parseTransform` fn :1119 `(raw: string | undefined): Mat`
-- `transformFn` fn (local) :1135 `(name: string, args: number[]): Mat`
-- `exactCosSin` fn (local) :1166 `(degrees: number): [number, number]` — Cardinal degrees use exact 0/±1.
+- `Bounds2` type (local) :1007 `= { minX: number; minY: number; maxX: number; maxY: number }`
+- `localBounds` fn (local) :1010 `(el: XmlNode, meters: number, units: string | undefined, id: string): Bounds2` — Geometry in the element's local space, before its own transform.
+- `rectBounds` fn :1020 `(el: XmlNode, meters: number, units: string | undefined): Bounds2 | undefined`
+- `groupBounds` fn (local) :1029 `(el: XmlNode, meters: number, units: string | undefined): Bounds2 | undefined`
+- `mappedBounds` fn (local) :1035 `(el: XmlNode, parent: Mat, meters: number, units: string | undefined): Bounds2 | undefined`
+- `transformBounds` fn (local) :1066 `(box: Bounds2, matrix: Mat): Bounds2`
+- `unionBounds` fn (local) :1078 `(a: Bounds2 | undefined, b: Bounds2 | undefined): Bounds2 | undefined`
+- `modelFromLabel` fn (local) :1089 `(label: string | undefined): string | undefined`
+- `yawOf` fn (local) :1100 `(el: XmlNode, matrix: Mat, id: string): Yaw` — Rectangle yaw for a building and for a prop.
+- `parseYawText` fn (local) :1106 `(raw: string, id: string): number`
+- `yawFromSvgMatrix` fn :1112 `(m: Mat, id: string): Yaw`
+- `parseTransform` fn :1133 `(raw: string | undefined): Mat`
+- `transformFn` fn (local) :1149 `(name: string, args: number[]): Mat`
+- `exactCosSin` fn (local) :1180 `(degrees: number): [number, number]` — Cardinal degrees use exact 0/±1.
 
 ### src/prop.ts (335)
 imports: src/errors.ts, src/glb-write.ts, src/plan.ts, src/types.ts
@@ -1233,7 +1236,7 @@ used by: src/bake.ts, src/measure.ts
 - `stencilSize` fn :88 `(boxes: readonly LocalBox[]): { width: number; depth: number }`
   `@post` Union of the stencil on X (width) and Z (depth), in model meters.
 
-### src/types.ts (274)
+### src/types.ts (285)
 used by: src/asset-type.ts, src/bake.ts, src/building-mesh-cut.ts, src/cli.ts, src/crate.ts, src/doors.ts, src/floors-svg.ts, src/footprint.ts, src/glb-write.ts, src/glb.ts, src/hall-floor.ts, src/measure.ts, src/places.ts, src/plan.ts, src/prop.ts, src/regions.ts, src/room-cut.ts, src/room-file.ts, src/room-glb.ts, src/room-svg.ts, src/rooms-bake.ts, src/scene-graph.ts, src/spatial-dag.ts, src/stairs-mesh.ts, src/stencil.ts, src/yaw.ts
 - `Vec3` type :1 `= [number, number, number]`
 - `Yaw` type :7 `= 0 | 90 | 180 | 270` — Quarter-turn about +Y, in degrees.
@@ -1250,32 +1253,32 @@ used by: src/asset-type.ts, src/bake.ts, src/building-mesh-cut.ts, src/cli.ts, s
 - `SceneProp` type :80 `= { id: string; model: string; position: Vec3; yaw: Yaw; scale: number; drawnWidth: number; drawnDepth: number; minY?: number; maxY?: number; }` — A tagged rectangle on the `props` layer.
   `@post` The obstacle is the model bounds when that GLB is loaded, otherwise this rectangle.
   `@why` Position is the center. `scale` is the uniform SVG scale (1 when the rectangle is not scaled). Neither box is grown by the pawn radius.
-- `SceneSpawn` type :94 `= { id: string; position: Vec3; yaw: Yaw; }` — A mark on the `spawn-points` or `player-spawns` layer.
-- `DoorHinge` type :100 `= "left" | "right"`
-- `SceneDoor` type :107 `= { id: string; model: string; building: string; bind?: "model" | "placement"; center: Vec3; minX: number; maxX: number; minZ: number; maxZ: number; hinge: Doo…` — A rectangle on the `doors` layer.
+- `SceneSpawn` type :94 `= { id: string; position: Vec3; yaw: Yaw; team?: string; }` — A mark on the `spawn-points` or `player-spawns` layer.
+- `DoorHinge` type :106 `= "left" | "right"`
+- `SceneDoor` type :113 `= { id: string; model: string; building: string; bind?: "model" | "placement"; center: Vec3; minX: number; maxX: number; minZ: number; maxZ: number; hinge: Doo…` — A rectangle on the `doors` layer.
   `@when` Before it is pushed onto a wall.
   `@why` `center` is the rectangle center. `width` is set only by `data-width`.
-- `DoorPlacement` type :149 `= { id: string; model: string; type?: AssetType; position: Vec3; yaw: Yaw; hinge: DoorHinge; size: Vec3; open: boolean; locked?: boolean; key?: string; }` — One hinged panel.
+- `DoorPlacement` type :155 `= { id: string; model: string; type?: AssetType; position: Vec3; yaw: Yaw; hinge: DoorHinge; size: Vec3; open: boolean; locked?: boolean; key?: string; }` — One hinged panel.
   `@post` The width is `data-width`, else the door GLB's panel width, else the drawn span. The clear opening is not centered on `position`. A left hinge occupies local x 0..width and a right hinge local x −width..0, from y 0 to `size[1]`.
   `@why` `position` is the hinge on the wall face: the hinge edge of the plan rectangle (left hinge: its local −X end, right hinge: its +X end), pushed onto that face. The arena mounts the GLB origin, which is the hinge, there, so the mesh and the opening start at the drawn rectangle's hinge edge. There is no obstacle.
-- `DoorsFile` type :166 `= { formatVersion: 1; units: "meters"; placements: DoorPlacement[]; obstacles: []; }`
-- `SpawnPoint` type :178 `= { id: string; x: number; y: number; z: number; yaw: Yaw; }` — File the manifest points at with `scene.spawnPoints` or `scene.playerSpawnPoints`.
+- `DoorsFile` type :172 `= { formatVersion: 1; units: "meters"; placements: DoorPlacement[]; obstacles: []; }`
+- `SpawnPoint` type :184 `= { id: string; x: number; y: number; z: number; yaw: Yaw; team?: string; }` — File the manifest points at with `scene.spawnPoints` or `scene.playerSpawnPoints`.
   `@post` `y` is 0.
   `@why` Player pads are the same shape, written to `player-spawns.json`.
-- `PlacementsFile` type :186 `= { formatVersion: 1; units: "meters"; placements: Placement[]; obstacles: Obstacle[]; }`
-- `LocalBox` type :197 `= { minX: number; maxX: number; minY: number; maxY: number; minZ: number; maxZ: number; }` — Model-space wall run.
+- `PlacementsFile` type :197 `= { formatVersion: 1; units: "meters"; placements: Placement[]; obstacles: Obstacle[]; }`
+- `LocalBox` type :208 `= { minX: number; maxX: number; minY: number; maxY: number; minZ: number; maxZ: number; }` — Model-space wall run.
   `@why` Y is kept for world obstacles and omitted from the collision file.
-- `CollisionBox` type :206 `= { id: string; minX: number; maxX: number; minZ: number; maxZ: number; }`
-- `CollisionFile` type :214 `= { id: string; origin: Vec3; yawConvention: "y-up-90"; boxes: CollisionBox[]; }`
-- `PlaceKind` type :221 `= "room" | "hall" | "platform" | "stairs" | "elevator" | "landing"`
-- `ScenePlace` type :227 `= { id: string; kind: PlaceKind; building?: string; floor?: string; y: number; polygon: Array<[number, number]>; bounds: { minX: number; maxX: number; minZ: nu…` — One walkable region.
+- `CollisionBox` type :217 `= { id: string; minX: number; maxX: number; minZ: number; maxZ: number; }`
+- `CollisionFile` type :225 `= { id: string; origin: Vec3; yawConvention: "y-up-90"; boxes: CollisionBox[]; }`
+- `PlaceKind` type :232 `= "room" | "hall" | "platform" | "stairs" | "elevator" | "landing"`
+- `ScenePlace` type :238 `= { id: string; kind: PlaceKind; building?: string; floor?: string; y: number; polygon: Array<[number, number]>; bounds: { minX: number; maxX: number; minZ: nu…` — One walkable region.
   `@see` `StairsPlace` and `ElevatorPlace` for the fields stairs and elevators add.
-- `StairsPlace` type :243 `= ScenePlace & { kind: "stairs"; top: number; width: number; run: number; landings: { bottom: Vec3; top: Vec3; }; joins: { from?: string; to?: string; }; }` — A stair run.
+- `StairsPlace` type :254 `= ScenePlace & { kind: "stairs"; top: number; width: number; run: number; landings: { bottom: Vec3; top: Vec3; }; joins: { from?: string; to?: string; }; }` — A stair run.
   `@why` `top` and the landing `y` values are world metres.
-- `ElevatorPlace` type :258 `= ScenePlace & { kind: "elevator"; stops: number[]; waitS: number; speed: number; landings: Vec3[]; joins: Array<string | undefined>; room?: string; }` — An elevator shaft.
+- `ElevatorPlace` type :269 `= ScenePlace & { kind: "elevator"; stops: number[]; waitS: number; speed: number; landings: Vec3[]; joins: Array<string | undefined>; room?: string; }` — An elevator shaft.
   `@why` `stops` and landing `y` values are world metres.
-- `AnyPlace` type :272 `= ScenePlace | StairsPlace | ElevatorPlace`
-- `Triangle` type :274 `= [Vec3, Vec3, Vec3]`
+- `AnyPlace` type :283 `= ScenePlace | StairsPlace | ElevatorPlace`
+- `Triangle` type :285 `= [Vec3, Vec3, Vec3]`
 
 ### src/union.ts (240)
 imports: src/errors.ts
@@ -1335,7 +1338,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `addYaw` src/rooms-bake.ts:16 fn
 `alongSpan` src/room-svg.ts:562 fn
 `AlphaMode` src/prop.ts:46 type
-`AnyPlace` src/types.ts:272 type
+`AnyPlace` src/types.ts:283 type
 `Aperture` src/room-cut.ts:10 type
 `apply` src/plan.ts:64 fn
 `area2` src/building-mesh-cut.ts:599 fn
@@ -1357,12 +1360,12 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `axisAligned` src/plan.ts:419 fn
 `axisAligned` src/room-svg.ts:783 fn
 `axisEdge` src/floors-svg.ts:717 fn
-`axisFit` src/bake.ts:1198 fn
+`axisFit` src/bake.ts:1204 fn
 `axisHi` src/rooms-bake.ts:931 fn
 `axisHits` src/building-mesh-cut.ts:271 fn
 `axisLo` src/rooms-bake.ts:925 fn
 `axisRect` src/regions.ts:370 fn
-`axisWarning` src/bake.ts:1208 fn
+`axisWarning` src/bake.ts:1214 fn
 `bake` src/bake.ts:117 fn
 `BakedPlaceRegions` src/regions.ts:51 type
 `BakedRegionsFile` src/regions.ts:58 type
@@ -1379,9 +1382,9 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `BinBuilder` src/glb-write.ts:485 class
 `blockedOpenings` src/bake.ts:854 fn
 `blockerRects` src/regions.ts:339 fn
-`Bounds2` src/plan.ts:993 type
-`boundsBox` src/bake.ts:1064 fn
-`boundsFile` src/bake.ts:1104 fn
+`Bounds2` src/plan.ts:1007 type
+`boundsBox` src/bake.ts:1070 fn
+`boundsFile` src/bake.ts:1110 fn
 `BoundsFile` src/types.ts:66 type
 `boundsOf` src/places.ts:336 fn
 `boundsOfTriangles` src/stencil.ts:15 fn
@@ -1436,10 +1439,10 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `CoarseFootprint` src/footprint.ts:97 type
 `Collect` src/plan.ts:500 type
 `collect` src/room-svg.ts:790 fn
-`CollisionBox` src/types.ts:206 type
+`CollisionBox` src/types.ts:217 type
 `collisionExtra` src/glb.ts:152 fn
 `collisionFile` src/crate.ts:300 fn
-`CollisionFile` src/types.ts:214 type
+`CollisionFile` src/types.ts:225 type
 `collisionPathFor` src/crate.ts:319 fn
 `Column` src/footprint.ts:85 type
 `COMPONENT_SIZE` src/glb.ts:8 const
@@ -1477,7 +1480,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `DEFAULT_RADIUS` src/regions.ts:13 const
 `DEFAULT_TILE_M` src/floors-svg.ts:57 const
 `defaultFloorImage` src/hall-floor.ts:24 fn
-`defaultGamePath` src/cli.ts:210 fn
+`defaultGamePath` src/cli.ts:212 fn
 `delta` src/union.ts:231 fn
 `depthFrame` src/building-mesh-cut.ts:126 fn
 `depthMeters` src/plan.ts:339 fn
@@ -1505,15 +1508,15 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `doorDir` src/floors-svg.ts:941 fn
 `doorElevation` src/plan.ts:767 fn
 `doorFromElement` src/plan.ts:701 fn
-`DoorHinge` src/types.ts:100 type
+`DoorHinge` src/types.ts:106 type
 `doorMeshes` src/prop.ts:232 fn
 `doorModel` src/plan.ts:755 fn
 `doorOutwardDepth` src/doors.ts:294 fn
 `doorPanelWidth` src/doors.ts:107 fn
-`DoorPlacement` src/types.ts:149 type
+`DoorPlacement` src/types.ts:155 type
 `doorProbe` src/scene-graph.ts:141 fn
 `DoorPropOptions` src/prop.ts:9 type
-`DoorsFile` src/types.ts:166 type
+`DoorsFile` src/types.ts:172 type
 `DoorStand` src/regions.ts:44 type
 `doorToBuildingLocal` src/rooms-bake.ts:1094 fn
 `doorToWorld` src/building-mesh-cut.ts:634 fn
@@ -1535,17 +1538,17 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `ELEMENT_ARRAY_BUFFER` src/glb-write.ts:94 const
 `ELEVATOR_ROOM_M` src/places.ts:477 const
 `elevatorJoin` src/places.ts:696 fn
-`ElevatorPlace` src/types.ts:258 type
+`ElevatorPlace` src/types.ts:269 type
 `elevatorRoom` src/places.ts:484 fn
 `elevatorStops` src/scene-graph.ts:168 fn
 `emitHollow` src/bake.ts:559 fn
 `emitPlaced` src/bake.ts:536 fn
 `encoded` src/spatial-dag.ts:16 fn
-`entry` src/cli.ts:406 const
+`entry` src/cli.ts:408 const
 `EPS` src/footprint.ts:66 const
 `EPS` src/union.ts:19 const
 `eraseOpening` src/footprint.ts:1002 fn
-`exactCosSin` src/plan.ts:1166 fn
+`exactCosSin` src/plan.ts:1180 fn
 `expandModelDoor` src/rooms-bake.ts:1122 fn
 `expectEdge` src/crate.ts:179 fn
 `expectSpan` src/room-svg.ts:768 fn
@@ -1578,10 +1581,10 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `FaceTexture` src/room-svg.ts:34 type
 `fan` src/building-mesh-cut.ts:590 fn
 `fillInteriors` src/footprint.ts:686 fn
-`fillModelInterior` src/bake.ts:1319 fn
+`fillModelInterior` src/bake.ts:1325 fn
 `findDescendant` src/floors-svg.ts:1422 fn
 `findPattern` src/floors-svg.ts:1403 fn
-`firstToken` src/plan.ts:865 fn
+`firstToken` src/plan.ts:879 fn
 `flatAxis` src/rooms-bake.ts:914 fn
 `flatFootprint` src/footprint.ts:274 fn
 `flatInside` src/rooms-bake.ts:937 fn
@@ -1595,7 +1598,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `FloorPlatformSource` src/floors-svg.ts:60 type
 `floorPose` src/floors-svg.ts:1178 fn
 `FloorSource` src/floors-svg.ts:126 type
-`floorsScaleByModel` src/bake.ts:1324 fn
+`floorsScaleByModel` src/bake.ts:1330 fn
 `FloorsSource` src/floors-svg.ts:161 type
 `FloorStairsSource` src/floors-svg.ts:72 type
 `FloorTexture` src/floors-svg.ts:46 type
@@ -1610,13 +1613,13 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `footprintScaleOff` src/places.ts:29 fn
 `footprintSpan` src/rooms-bake.ts:415 fn
 `formatArea` src/floors-svg.ts:1148 fn
-`formatMetres` src/cli.ts:375 fn
+`formatMetres` src/cli.ts:377 fn
 `FRAME_DEPTH_M` src/prop.ts:17 const
-`FRAME_NAME_RE` src/bake.ts:985 const
+`FRAME_NAME_RE` src/bake.ts:991 const
 `frameBars` src/prop.ts:280 fn
 `gap1` src/bake.ts:722 fn
 `gap1d` src/footprint.ts:853 fn
-`geometryFor` src/bake.ts:1118 fn
+`geometryFor` src/bake.ts:1124 fn
 `glassPrimitives` src/room-glb.ts:100 fn
 `GLB_MAGIC` src/glb.ts:4 const
 `glbBoundsWarning` src/room-glb.ts:204 fn
@@ -1631,7 +1634,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `gridCoords` src/floors-svg.ts:1095 fn
 `GROUND_FLOOR_Y` src/rooms-bake.ts:180 const
 `GROUND_Y_M` src/scene-graph.ts:55 const
-`groupBounds` src/plan.ts:1015 fn
+`groupBounds` src/plan.ts:1029 fn
 `HALL_EDGE_INSET_M` src/hall-floor.ts:16 const
 `HALL_FLOOR_SINK_M` src/hall-floor.ts:10 const
 `hallCells` src/hall-floor.ts:52 fn
@@ -1665,9 +1668,9 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `inside` src/prop.ts:148 fn
 `inside` src/room-svg.ts:729 fn
 `insideAny` src/regions.ts:460 fn
-`insideBounds` src/plan.ts:890 fn
+`insideBounds` src/plan.ts:904 fn
 `insideSomePiece` src/places.ts:754 fn
-`instanceLine` src/bake.ts:1253 fn
+`instanceLine` src/bake.ts:1259 fn
 `instanceToWorld` src/rooms-bake.ts:1248 fn
 `intersectBox` src/doors.ts:431 fn
 `inverseYaw` src/yaw.ts:24 fn
@@ -1694,7 +1697,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `landingAt` src/places.ts:613 fn
 `landingJoin` src/places.ts:590 fn
 `landingPortal` src/scene-graph.ts:284 fn
-`layerPaths` src/bake.ts:923 fn
+`layerPaths` src/bake.ts:929 fn
 `layerRole` src/room-svg.ts:121 fn
 `LayerShape` src/plan.ts:245 type
 `layerShape` src/plan.ts:282 fn
@@ -1706,26 +1709,26 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `LIGHT_COLOR_RE` src/room-svg.ts:492 const
 `lightColor` src/room-svg.ts:494 fn
 `lightId` src/room-svg.ts:483 fn
-`loadDoorPanelWidth` src/bake.ts:999 fn
+`loadDoorPanelWidth` src/bake.ts:1005 fn
 `loadFace` src/room-svg.ts:592 fn
 `loadFaces` src/crate.ts:188 fn
 `loadFloors` src/rooms-bake.ts:557 fn
-`loadGlb` src/bake.ts:1257 fn
+`loadGlb` src/bake.ts:1263 fn
 `LoadInput` src/rooms-bake.ts:189 type
-`loadPropBox` src/bake.ts:973 fn
+`loadPropBox` src/bake.ts:979 fn
 `loadRoom` src/rooms-bake.ts:1252 fn
 `loadTexture` src/crate.ts:202 fn
 `loadTexture` src/prop.ts:182 fn
 `loadTextureRef` src/crate.ts:212 fn
-`localBounds` src/plan.ts:996 fn
-`LocalBox` src/types.ts:197 type
+`localBounds` src/plan.ts:1010 fn
+`LocalBox` src/types.ts:208 type
 `localName` src/xml.ts:9 fn
 `localPoints` src/floors-svg.ts:656 fn
 `localYaw` src/floors-svg.ts:1202 fn
-`main` src/cli.ts:133 fn
+`main` src/cli.ts:135 fn
 `makePlace` src/places.ts:196 fn
 `mapBox` src/rooms-bake.ts:34 fn
-`mappedBounds` src/plan.ts:1021 fn
+`mappedBounds` src/plan.ts:1035 fn
 `markBands` src/footprint.ts:592 fn
 `markCaps` src/footprint.ts:635 fn
 `markCells` src/footprint.ts:395 fn
@@ -1736,7 +1739,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `MAX_ROOM_OBSTACLES` src/room-file.ts:20 const
 `MEASURE_CELL_M` src/footprint.ts:64 const
 `measure` src/measure.ts:46 fn
-`measureBounds` src/bake.ts:1289 fn
+`measureBounds` src/bake.ts:1295 fn
 `MeasureFile` src/measure.ts:12 type
 `measureFootprint` src/footprint.ts:158 fn
 `MeasureOptions` src/measure.ts:27 type
@@ -1747,8 +1750,8 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `mergeRuns` src/hall-floor.ts:229 fn
 `meshKey` src/rooms-bake.ts:526 fn
 `meshLabel` src/glb.ts:146 fn
-`meshLine` src/bake.ts:1249 fn
-`meshNames` src/bake.ts:1245 fn
+`meshLine` src/bake.ts:1255 fn
+`meshNames` src/bake.ts:1251 fn
 `MeshPrimitive` src/glb-write.ts:56 type
 `MeshProbe` src/building-mesh-cut.ts:322 type
 `meshProbe` src/building-mesh-cut.ts:337 fn
@@ -1761,7 +1764,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `MODEL_RE` src/bake.ts:20 const
 `ModelBake` src/bake.ts:51 type
 `ModelBounds` src/stencil.ts:9 type
-`modelFromLabel` src/plan.ts:1075 fn
+`modelFromLabel` src/plan.ts:1089 fn
 `mul4` src/glb.ts:313 fn
 `mul` src/plan.ts:51 fn
 `NamedMesh` src/glb-write.ts:86 type
@@ -1772,7 +1775,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `nearXz` src/footprint.ts:1157 fn
 `nearY` src/scene-graph.ts:445 fn
 `nodeMatrix` src/glb.ts:273 fn
-`noteAxisFit` src/bake.ts:1183 fn
+`noteAxisFit` src/bake.ts:1189 fn
 `Obstacle` src/types.ts:42 type
 `obstaclesFrom` src/regions.ts:217 fn
 `obstacleToLocal` src/rooms-bake.ts:1070 fn
@@ -1787,7 +1790,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `openingSignature` src/bake.ts:876 fn
 `OPPOSITE` src/crate.ts:38 const
 `OPPOSITE` src/room-svg.ts:109 const
-`optionalNumber` src/plan.ts:882 fn
+`optionalNumber` src/plan.ts:896 fn
 `optionalPositive` src/plan.ts:804 fn
 `orderPair` src/scene-graph.ts:419 fn
 `orient` src/places.ts:840 fn
@@ -1811,13 +1814,13 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `pageSideFor` src/places.ts:548 fn
 `pageVector` src/floors-svg.ts:981 fn
 `PANE_RGBA` src/room-glb.ts:16 const
-`PANEL_NAME_RE` src/bake.ts:984 const
-`panelTriangles` src/bake.ts:1051 fn
+`PANEL_NAME_RE` src/bake.ts:990 const
+`panelTriangles` src/bake.ts:1057 fn
 `paneQuad` src/room-glb.ts:124 fn
 `paneRef` src/room-svg.ts:602 fn
 `parseAlphaMode` src/prop.ts:115 fn
 `parseCutoff` src/prop.ts:128 fn
-`parseFlags` src/cli.ts:381 fn
+`parseFlags` src/cli.ts:383 fn
 `parseGlb` src/glb.ts:189 fn
 `parseHinge` src/plan.ts:775 fn
 `parseKey` src/plan.ts:797 fn
@@ -1826,16 +1829,16 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `parseOpen` src/plan.ts:782 fn
 `parseSides` src/prop.ts:121 fn
 `parseStops` src/floors-svg.ts:1041 fn
-`parseTransform` src/plan.ts:1119 fn
+`parseTransform` src/plan.ts:1133 fn
 `parseViewBox` src/plan.ts:469 fn
 `parseXml` src/xml.ts:22 fn
-`parseYawText` src/plan.ts:1092 fn
+`parseYawText` src/plan.ts:1106 fn
 `PART_BY_ID` src/plan.ts:220 const
-`PATH_TOKEN` src/plan.ts:895 const
+`PATH_TOKEN` src/plan.ts:909 const
 `pathData` src/measure.ts:117 fn
 `pathHasCurve` src/floors-svg.ts:617 fn
 `pathOf` src/floors-svg.ts:621 fn
-`pathPoints` src/plan.ts:901 fn
+`pathPoints` src/plan.ts:915 fn
 `patternChain` src/floors-svg.ts:1314 fn
 `patternId` src/floors-svg.ts:1413 fn
 `patternImageHref` src/floors-svg.ts:1329 fn
@@ -1850,16 +1853,17 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `placeBox` src/yaw.ts:39 fn
 `PlaceBuilding` src/places.ts:18 type
 `placedUv` src/prop.ts:296 fn
-`PlaceKind` src/types.ts:221 type
+`PlaceKind` src/types.ts:232 type
 `Placement` src/types.ts:31 type
 `placementOf` src/places.ts:250 fn
-`PlacementsFile` src/types.ts:186 type
+`PlacementsFile` src/types.ts:197 type
 `placeRoomDoors` src/rooms-bake.ts:773 fn
 `PLANE_EPS` src/building-mesh-cut.ts:13 const
 `PlanError` src/errors.ts:1 class
 `PlanPlacement` src/plan.ts:9 type
 `PlanScene` src/plan.ts:86 type
 `platformIdOf` src/floors-svg.ts:541 fn
+`playerTeam` src/plan.ts:815 fn
 `pngFromDataUri` src/prop.ts:189 fn
 `Point` src/footprint.ts:427 type
 `pointInOrOn` src/places.ts:779 fn
@@ -1877,14 +1881,14 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `portalOrder` src/regions.ts:602 fn
 `portalsOf` src/regions.ts:537 fn
 `Pose` src/floors-svg.ts:217 type
-`poseForPlacement` src/bake.ts:1146 fn
+`poseForPlacement` src/bake.ts:1152 fn
 `positiveBox` src/doors.ts:425 fn
 `positiveOr` src/floors-svg.ts:1056 fn
 `PROBE_BACK_M` src/scene-graph.ts:50 const
 `PROBE_FRONT_M` src/scene-graph.ts:49 const
 `projectToFace` src/doors.ts:418 fn
 `propFromElement` src/plan.ts:658 fn
-`propObstacle` src/bake.ts:961 fn
+`propObstacle` src/bake.ts:967 fn
 `pushAccessor` src/glb-write.ts:403 fn
 `pushElevator` src/places.ts:396 fn
 `pushElevatorPortals` src/scene-graph.ts:246 fn
@@ -1907,38 +1911,38 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `readAssetFiles` src/asset-type.ts:49 fn
 `readAssetTypes` src/asset-type.ts:12 fn
 `readBool` src/room-svg.ts:749 fn
-`readBounds` src/cli.ts:347 fn
+`readBounds` src/cli.ts:349 fn
 `readComponent` src/glb.ts:254 fn
 `readCrateDesign` src/crate.ts:84 fn
 `readDesignRects` src/plan.ts:232 fn
 `readDoor` src/room-svg.ts:337 fn
 `readDoorDesign` src/prop.ts:69 fn
 `readDoorMaterial` src/prop.ts:93 fn
-`readDoorPlacements` src/cli.ts:336 fn
+`readDoorPlacements` src/cli.ts:338 fn
 `readElevator` src/floors-svg.ts:909 fn
 `readFace` src/room-svg.ts:311 fn
 `readFloatVec2` src/glb.ts:501 fn
 `readFloatVec3` src/glb.ts:511 fn
 `readFloorsSvg` src/floors-svg.ts:262 fn
 `readFloorTexture` src/floors-svg.ts:1252 fn
-`readGlbBytes` src/bake.ts:1043 fn
+`readGlbBytes` src/bake.ts:1049 fn
 `readHole` src/room-svg.ts:427 fn
 `readImage` src/crate.ts:227 fn
 `readImage` src/glb.ts:481 fn
 `readIntensity` src/room-svg.ts:757 fn
-`readJson` src/cli.ts:355 fn
+`readJson` src/cli.ts:357 fn
 `readLanding` src/floors-svg.ts:820 fn
 `readLayerShapes` src/plan.ts:259 fn
 `readLight` src/room-svg.ts:449 fn
-`readObstacleBoxes` src/cli.ts:326 fn
+`readObstacleBoxes` src/cli.ts:328 fn
 `readOpening` src/room-svg.ts:400 fn
-`readPlacements` src/cli.ts:330 fn
+`readPlacements` src/cli.ts:332 fn
 `readPlacements` src/plan.ts:153 fn
 `readPlatform` src/floors-svg.ts:627 fn
 `readPng` src/prop.ts:199 fn
-`readPositive` src/cli.ts:319 fn
+`readPositive` src/cli.ts:321 fn
 `readProp` src/room-svg.ts:439 fn
-`readRoomDoors` src/cli.ts:343 fn
+`readRoomDoors` src/cli.ts:345 fn
 `readRoomSvg` src/room-svg.ts:161 fn
 `readScalar` src/glb.ts:220 fn
 `readScene` src/plan.ts:171 fn
@@ -1946,7 +1950,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `readSurfaceTile` src/floors-svg.ts:877 fn
 `readSvg` src/crate.ts:76 fn
 `readSvg` src/prop.ts:61 fn
-`readText` src/bake.ts:1277 fn
+`readText` src/bake.ts:1283 fn
 `readText` src/rooms-bake.ts:1495 fn
 `readTexturedGlb` src/glb.ts:392 fn
 `readVec3` src/glb.ts:213 fn
@@ -1956,8 +1960,8 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `Rect` src/places.ts:26 type
 `Rect` src/prop.ts:26 type
 `Rect` src/regions.ts:89 type
-`rectangleBox` src/bake.ts:1090 fn
-`rectBounds` src/plan.ts:1006 fn
+`rectangleBox` src/bake.ts:1096 fn
+`rectBounds` src/plan.ts:1020 fn
 `rectBox` src/floors-svg.ts:996 fn
 `rectilinearRing` src/floors-svg.ts:695 fn
 `rectOf` src/hall-floor.ts:205 fn
@@ -1973,7 +1977,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `RegionPortal` src/regions.ts:29 type
 `relate` src/rooms-bake.ts:1447 fn
 `requireFace` src/crate.ts:160 fn
-`requireId` src/plan.ts:858 fn
+`requireId` src/plan.ts:872 fn
 `requirePart` src/prop.ts:142 fn
 `RESERVED_OUTPUTS` src/bake.ts:104 const
 `resolveExteriorDoors` src/rooms-bake.ts:1168 fn
@@ -2021,42 +2025,42 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `roundBox` src/measure.ts:128 fn
 `roundDoor` src/bake.ts:905 fn
 `roundDoor` src/rooms-bake.ts:1491 fn
-`roundM` src/bake.ts:1352 fn
+`roundM` src/bake.ts:1358 fn
 `roundM` src/measure.ts:143 fn
 `roundM` src/places.ts:351 fn
 `roundM` src/room-file.ts:213 fn
 `roundM` src/rooms-bake.ts:1503 fn
 `roundM` src/scene-graph.ts:500 fn
 `roundValue` src/room-file.ts:218 fn
-`roundVec` src/bake.ts:1356 fn
+`roundVec` src/bake.ts:1362 fn
 `roundVec` src/measure.ts:139 fn
 `roundVec` src/rooms-bake.ts:1508 fn
 `roundVec` src/scene-graph.ts:505 fn
 `Run` src/footprint.ts:93 type
-`runBake` src/cli.ts:192 fn
-`runFloors` src/cli.ts:364 fn
-`runMeasure` src/cli.ts:181 fn
-`runProp` src/cli.ts:230 fn
-`runRoom` src/cli.ts:249 fn
+`runBake` src/cli.ts:194 fn
+`runFloors` src/cli.ts:366 fn
+`runMeasure` src/cli.ts:183 fn
+`runProp` src/cli.ts:232 fn
+`runRoom` src/cli.ts:251 fn
 `runsAlongColumns` src/footprint.ts:1053 fn
 `runsAlongRows` src/footprint.ts:1016 fn
-`runSceneGraph` src/cli.ts:269 fn
-`runSpatialDag` src/cli.ts:215 fn
+`runSceneGraph` src/cli.ts:271 fn
+`runSpatialDag` src/cli.ts:217 fn
 `sameDir` src/places.ts:539 fn
 `sameEdge` src/bake.ts:701 fn
 `sameFile` src/room-glb.ts:229 fn
 `sameOpening` src/bake.ts:777 fn
 `sameXz` src/footprint.ts:1149 fn
-`scaleBox` src/bake.ts:1078 fn
+`scaleBox` src/bake.ts:1084 fn
 `scaleBox` src/rooms-bake.ts:404 fn
-`scaleForPlacement` src/bake.ts:1169 fn
-`scaleReport` src/bake.ts:1336 fn
-`scaleTriangles` src/bake.ts:1236 fn
-`SceneDoor` src/types.ts:107 type
+`scaleForPlacement` src/bake.ts:1175 fn
+`scaleReport` src/bake.ts:1342 fn
+`scaleTriangles` src/bake.ts:1242 fn
+`SceneDoor` src/types.ts:113 type
 `SceneGraphFile` src/scene-graph.ts:41 type
 `SceneGraphFile` src/spatial-dag.ts:13 type
 `sceneNodes` src/glb-write.ts:376 fn
-`ScenePlace` src/types.ts:227 type
+`ScenePlace` src/types.ts:238 type
 `scenePlaces` src/bake.ts:505 fn
 `ScenePortal` src/scene-graph.ts:16 type
 `SceneProp` src/types.ts:80 type
@@ -2106,9 +2110,9 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `spanX` src/room-svg.ts:775 fn
 `spanY` src/crate.ts:175 fn
 `spanZ` src/room-svg.ts:779 fn
-`spawnFile` src/bake.ts:913 fn
-`spawnPoint` src/plan.ts:828 fn
-`SpawnPoint` src/types.ts:178 type
+`spawnFile` src/bake.ts:918 fn
+`spawnPoint` src/plan.ts:842 fn
+`SpawnPoint` src/types.ts:184 type
 `splitCoords` src/regions.ts:410 fn
 `splitHoles` src/footprint.ts:860 fn
 `splitPoly` src/building-mesh-cut.ts:542 fn
@@ -2119,7 +2123,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `STAIR_TOP_RUN` src/scene-graph.ts:60 const
 `stairsGlb` src/stairs-mesh.ts:55 fn
 `stairsLandings` src/places.ts:448 fn
-`StairsPlace` src/types.ts:243 type
+`StairsPlace` src/types.ts:254 type
 `stairsStepBoxes` src/stairs-mesh.ts:20 fn
 `stairUp` src/floors-svg.ts:950 fn
 `stamp` src/regions.ts:467 fn
@@ -2128,7 +2132,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `standRegion` src/regions.ts:288 fn
 `STENCIL_SLIVER_M` src/stencil.ts:7 const
 `stencilBoxes` src/stencil.ts:41 fn
-`stencilCenter` src/bake.ts:1222 fn
+`stencilCenter` src/bake.ts:1228 fn
 `stencilPose` src/plan.ts:567 fn
 `StencilShape` src/floors-svg.ts:557 type
 `stencilShape` src/floors-svg.ts:564 fn
@@ -2157,9 +2161,9 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `takeBounds` src/plan.ts:640 fn
 `takeDoor` src/plan.ts:739 fn
 `takeProp` src/plan.ts:686 fn
-`takeSpawn` src/plan.ts:811 fn
+`takeSpawn` src/plan.ts:823 fn
 `TexGltf` src/glb.ts:379 type
-`textAnchor` src/plan.ts:847 fn
+`textAnchor` src/plan.ts:861 fn
 `TEXTURE_ID` src/prop.ts:180 const
 `TexturedGlb` src/glb.ts:369 type
 `TexturedImage` src/glb.ts:357 type
@@ -2175,16 +2179,16 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `toLocalBox` src/floors-svg.ts:1208 fn
 `toVertex` src/building-mesh-cut.ts:489 fn
 `trace` src/union.ts:129 fn
-`transformBounds` src/plan.ts:1052 fn
-`transformFn` src/plan.ts:1135 fn
+`transformBounds` src/plan.ts:1066 fn
+`transformFn` src/plan.ts:1149 fn
 `transformNormal` src/glb.ts:519 fn
 `transformPoint` src/glb.ts:327 fn
 `transformXz` src/yaw.ts:7 fn
-`Triangle` src/types.ts:274 type
+`Triangle` src/types.ts:285 type
 `triangleNormal` src/footprint.ts:498 fn
 `triangleOwnsCell` src/footprint.ts:519 fn
 `trianglesFromGlb` src/glb.ts:97 fn
-`trimNum` src/bake.ts:1231 fn
+`trimNum` src/bake.ts:1237 fn
 `trimNum` src/crate.ts:184 fn
 `trimNum` src/plan.ts:448 fn
 `trimNum` src/room-svg.ts:848 fn
@@ -2193,7 +2197,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `uncutBuildingGlb` src/building-mesh-cut.ts:434 fn
 `uniformScale` src/plan.ts:630 fn
 `unionAabbs` src/union.ts:62 fn
-`unionBounds` src/plan.ts:1064 fn
+`unionBounds` src/plan.ts:1078 fn
 `unionBox` src/doors.ts:314 fn
 `unionLocal` src/bake.ts:728 fn
 `uniqueSorted` src/hall-floor.ts:263 fn
@@ -2229,7 +2233,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `weldSkins` src/footprint.ts:803 fn
 `withinOutline` src/floors-svg.ts:1111 fn
 `worldAabb` src/places.ts:239 fn
-`worldAabb` src/plan.ts:870 fn
+`worldAabb` src/plan.ts:884 fn
 `WorldAabb` src/rooms-bake.ts:1127 type
 `worldAt` src/places.ts:726 fn
 `WorldBox` src/doors.ts:26 type
@@ -2243,7 +2247,7 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `writeBuildingCut` src/bake.ts:885 fn
 `writeCrateProp` src/crate.ts:52 fn
 `writeDoorProp` src/prop.ts:37 fn
-`writeJson` src/bake.ts:1285 fn
+`writeJson` src/bake.ts:1291 fn
 `writeMeshesGlb` src/glb-write.ts:106 fn
 `writePrimitive` src/glb-write.ts:320 fn
 `writeRoom` src/room-glb.ts:149 fn
@@ -2261,9 +2265,9 @@ used by: src/bake.ts, src/building-mesh-cut.ts, src/doors.ts, src/floors-svg.ts,
 `XzRect` src/footprint.ts:113 type
 `Y_BAND` src/regions.ts:94 const
 `Yaw` src/types.ts:7 type
-`yawFromSvgMatrix` src/plan.ts:1098 fn
+`yawFromSvgMatrix` src/plan.ts:1112 fn
 `yawMessage` src/plan.ts:444 fn
-`yawOf` src/plan.ts:1086 fn
+`yawOf` src/plan.ts:1100 fn
 `yNear` src/regions.ts:312 fn
 `YSpan` src/footprint.ts:80 type
 ```

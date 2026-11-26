@@ -421,7 +421,7 @@ test("player-spawns and spawn-points write two files and do not cross", () => {
         <text id="npc" x="-10" y="58">x</text>
       </g>
       <g inkscape:groupmode="layer" inkscape:label="player-spawns">
-        <text id="human" x="6" y="40">x</text>
+        <text id="human" x="6" y="40" team="a">x</text>
       </g>
     </svg>`;
   try {
@@ -435,10 +435,10 @@ test("player-spawns and spawn-points write two files and do not cross", () => {
     });
     const npc = JSON.parse(readFileSync(path.join(dir, "spawn-points.json"), "utf8")) as Array<{ id: string; x: number; z: number }>;
     const human = JSON.parse(readFileSync(path.join(dir, "player-spawns.json"), "utf8")) as Array<{
-      id: string; x: number; y: number; z: number; yaw: number;
+      id: string; x: number; y: number; z: number; yaw: number; team?: string;
     }>;
     assert.deepEqual(npc.map((spawn) => spawn.id), ["npc"]);
-    assert.deepEqual(human, [{ id: "human", x: 6, y: 0, z: 8, yaw: 0 }]);
+    assert.deepEqual(human, [{ id: "human", x: 6, y: 0, z: 8, yaw: 0, team: "a" }]);
     assert.deepEqual(result.spawns, [{ id: "npc", x: -10, y: 0, z: -10, yaw: 0 }]);
     assert.deepEqual(result.playerSpawns, human);
     assert.equal(npc.some((spawn) => spawn.id === "human"), false);
@@ -446,8 +446,8 @@ test("player-spawns and spawn-points write two files and do not cross", () => {
 
     const outside = path.join(dir, "outside.svg");
     writeFileSync(outside, page.replace(
-      `<text id="human" x="6" y="40">x</text>`,
-      `<text id="human" x="6" y="40">x</text><text id="out" x="30" y="48">x</text>`,
+      `<text id="human" x="6" y="40" team="a">x</text>`,
+      `<text id="human" x="6" y="40" team="a">x</text><text id="out" x="30" y="48">x</text>`,
     ));
     assert.throws(
       () => bake({

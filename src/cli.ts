@@ -44,7 +44,9 @@ is the buildings placements file. bounds.json, props.placements.json,
 spawn-points.json, player-spawns.json, and doors.placements.json are written in that same
 directory. A text, path, or small rect on player-spawns is a human pad. It is
 written only to player-spawns.json, with the same { id, x, y: 0, z, yaw } shape
-as spawn-points.json. A pad outside the bounds rectangle fails the bake. A copied measure stencil (a group holding the stencil path) is
+as spawn-points.json, plus "team" from its "team" attribute (player pads only;
+an empty team fails the bake, and a pad without the attribute omits the key).
+A pad outside the bounds rectangle fails the bake. A copied measure stencil (a group holding the stencil path) is
 placed by its group origin, the model origin, at its transform's uniform scale.
 A rectangle's scale is its size relative to the measured stencil extent, and it
 is centered on that extent; a rectangle out of proportion prints a warning.

@@ -13,7 +13,7 @@ import type { RoomFile } from "./room-file.ts";
 import { readFloorsSvg } from "./floors-svg.ts";
 import { cutFacadeWalls, cutRoomWalls, loadFloors, placeRoomDoors, resolveExteriorDoors, type FloorBake, type RoomFacadeOpening, type RoomFacadeRejection, type RoomsLightsFile, type RoomsPlacementsFile } from "./rooms-bake.ts";
 import { boundsOfTriangles, stencilBoxes, stencilSize } from "./stencil.ts";
-import type { AnyPlace, BoundsFile, CollisionFile, DoorPlacement, DoorsFile, ElevatorPlace, LocalBox, Placement, PlacementsFile, SceneProp, SpawnPoint, Triangle, Vec3, XzBounds, Yaw } from "./types.ts";
+import type { AnyPlace, BoundsFile, CollisionFile, DoorPlacement, DoorsFile, ElevatorPlace, LocalBox, Placement, PlacementsFile, SceneProp, SceneSpawn, SpawnPoint, Triangle, Vec3, XzBounds, Yaw } from "./types.ts";
 import { inverseYaw, placeBox, transformXz } from "./yaw.ts";
 
 const DEFAULT_MODELS = path.join("web", "assets", "models");
@@ -910,13 +910,19 @@ function roundDoor(door: DoorPlacement): DoorPlacement {
   };
 }
 
-function spawnFile(marks: readonly { id: string; position: Vec3; yaw: Yaw }[]): SpawnPoint[] {
+/**
+ * The two spawn files share this writer.
+ * @why A pad's `team` is spread only when present, so an unteamed map keeps the
+ * old JSON byte-for-byte (the bake must stay byte-stable).
+ */
+function spawnFile(marks: readonly SceneSpawn[]): SpawnPoint[] {
   return marks.map((spawn) => ({
     id: spawn.id,
     x: roundM(spawn.position[0]),
     y: 0,
     z: roundM(spawn.position[2]),
     yaw: spawn.yaw,
+    ...(spawn.team === undefined ? {} : { team: spawn.team }),
   }));
 }
 
